@@ -1,0 +1,10 @@
+{
+  "name": "pill-ganizer-library",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "node generate.mjs --out out",
+    "test": "node transform.check.mjs"
+  }
+}

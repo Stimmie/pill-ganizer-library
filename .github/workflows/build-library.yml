@@ -1,0 +1,81 @@
+# Weekly build of the Pill-ganizer offline medication library.
+# Lives in the PUBLIC repo Stimmie/pill-ganizer-library as .github/workflows/build-library.yml (see README.md).
+# Uses only the built-in GITHUB_TOKEN. Publishes:
+#   - a GitHub Release tagged with the version (YYYY-MM-DD, or YYYY-MM-DD.N for a re-run the same day)
+#     holding ndc-*.json.gz, labels-*.json.gz and manifest.json
+#   - manifest.json committed to main, so the app's stable URL
+#     https://raw.githubusercontent.com/Stimmie/pill-ganizer-library/main/manifest.json points at it.
+# The release is created first and the manifest committed last, so the stable manifest never names files
+# that do not exist yet.
+name: Build medication library
+
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      skip_rxnorm:
+        description: 'Skip the RxNorm id look-ups'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-library
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Pick the version
+        id: version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          base=$(date -u +%Y-%m-%d)
+          version=$base
+          n=1
+          while gh release view "$version" >/dev/null 2>&1; do
+            n=$((n + 1))
+            version="$base.$n"
+          done
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Building $version"
+
+      - name: Generate
+        run: |
+          node generate.mjs --out out \
+            --version "${{ steps.version.outputs.version }}" \
+            --repo "${{ github.repository }}" \
+            ${{ inputs.skip_rxnorm && '--no-rxnorm' || '' }}
+
+      - name: Check against the published library
+        run: node check-publish.mjs --dir out --previous manifest.json
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          v="${{ steps.version.outputs.version }}"
+          gh release create "$v" out/*.json.gz out/manifest.json \
+            --title "Medication library $v" \
+            --notes "Public FDA data (openFDA NDC Directory and drug labels) and RxNorm ids, trimmed for the Pill-ganizer app. Not medical advice. Counts: $(node -p "JSON.stringify(require('./out/manifest.json').counts)")"
+
+      - name: Point main at it
+        run: |
+          cp out/manifest.json manifest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Library ${{ steps.version.outputs.version }}"
+          git push

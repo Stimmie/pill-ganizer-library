@@ -1,0 +1,476 @@
+# Commonly prescribed / commonly used medicines whose FDA label goes into the offline library.
+# One generic name per line (lower case; salts such as "hydrochloride" or "sodium" may be left out).
+# Combinations: "a / b". Lines starting with # are comments. Names only: no data lives here.
+acetaminophen
+acetaminophen / hydrocodone
+acetaminophen / oxycodone
+acetaminophen / codeine
+acyclovir
+adalimumab
+albuterol
+alendronate
+allopurinol
+alprazolam
+amiodarone
+amitriptyline
+amlodipine
+amlodipine / benazepril
+amlodipine / olmesartan
+amlodipine / valsartan
+amoxicillin
+amoxicillin / clavulanate
+amphetamine
+anastrozole
+apixaban
+aripiprazole
+aspirin
+atenolol
+atomoxetine
+atorvastatin
+azathioprine
+azelastine
+azithromycin
+baclofen
+benazepril
+benzonatate
+benztropine
+bisoprolol
+bisoprolol / hydrochlorothiazide
+brimonidine
+budesonide
+budesonide / formoterol
+bumetanide
+buprenorphine
+buprenorphine / naloxone
+bupropion
+buspirone
+butalbital / acetaminophen / caffeine
+calcitriol
+canagliflozin
+candesartan
+captopril
+carbamazepine
+carbidopa / levodopa
+carisoprodol
+carvedilol
+cefadroxil
+cefdinir
+cefuroxime
+celecoxib
+cephalexin
+cetirizine
+chlorhexidine
+chlorthalidone
+cholecalciferol
+ciclopirox
+cilostazol
+cinacalcet
+ciprofloxacin
+citalopram
+clarithromycin
+clindamycin
+clobetasol
+clonazepam
+clonidine
+clopidogrel
+clotrimazole
+clozapine
+colchicine
+cyanocobalamin
+cyclobenzaprine
+cyclosporine
+dabigatran
+dapagliflozin
+desmopressin
+desvenlafaxine
+dexamethasone
+dexmethylphenidate
+dextroamphetamine
+diazepam
+diclofenac
+dicyclomine
+digoxin
+diltiazem
+diphenhydramine
+divalproex
+docusate
+dofetilide
+donepezil
+dorzolamide
+dorzolamide / timolol
+doxazosin
+doxepin
+doxycycline
+dronabinol
+duloxetine
+dulaglutide
+dutasteride
+empagliflozin
+empagliflozin / metformin
+enalapril
+enoxaparin
+entecavir
+epinephrine
+erythromycin
+escitalopram
+esomeprazole
+estradiol
+eszopiclone
+ethinyl estradiol / norethindrone
+ethinyl estradiol / levonorgestrel
+ethinyl estradiol / norgestimate
+ethinyl estradiol / drospirenone
+etodolac
+exemestane
+ezetimibe
+ezetimibe / simvastatin
+famotidine
+febuxostat
+fenofibrate
+fentanyl
+ferrous sulfate
+fexofenadine
+finasteride
+flecainide
+fluconazole
+fludrocortisone
+fluocinonide
+fluoxetine
+fluticasone
+fluticasone / salmeterol
+fluticasone / vilanterol
+fluvoxamine
+folic acid
+fosinopril
+furosemide
+gabapentin
+gemfibrozil
+glimepiride
+glipizide
+glipizide / metformin
+glyburide
+glyburide / metformin
+glycopyrrolate
+guaifenesin
+guanfacine
+haloperidol
+heparin
+hydralazine
+hydrochlorothiazide
+hydrocodone
+hydrocortisone
+hydromorphone
+hydroxychloroquine
+hydroxyurea
+hydroxyzine
+hyoscyamine
+ibandronate
+ibuprofen
+indapamide
+indomethacin
+insulin aspart
+insulin degludec
+insulin detemir
+insulin glargine
+insulin human
+insulin lispro
+ipratropium
+ipratropium / albuterol
+irbesartan
+irbesartan / hydrochlorothiazide
+isosorbide dinitrate
+isosorbide mononitrate
+ivermectin
+ketoconazole
+ketorolac
+labetalol
+lacosamide
+lactulose
+lamivudine
+lamotrigine
+lansoprazole
+latanoprost
+leflunomide
+letrozole
+levetiracetam
+levocetirizine
+levofloxacin
+levonorgestrel
+levothyroxine
+lidocaine
+linagliptin
+linezolid
+liothyronine
+liraglutide
+lisdexamfetamine
+lisinopril
+lisinopril / hydrochlorothiazide
+lithium carbonate
+loperamide
+loratadine
+lorazepam
+losartan
+losartan / hydrochlorothiazide
+lovastatin
+lurasidone
+magnesium oxide
+meclizine
+medroxyprogesterone
+meloxicam
+memantine
+mercaptopurine
+mesalamine
+metformin
+methadone
+methimazole
+methocarbamol
+methotrexate
+methylphenidate
+methylprednisolone
+metoclopramide
+metolazone
+metoprolol
+metoprolol / hydrochlorothiazide
+metronidazole
+midodrine
+minocycline
+minoxidil
+mirabegron
+mirtazapine
+modafinil
+mometasone
+montelukast
+morphine
+moxifloxacin
+mupirocin
+mycophenolate
+nabumetone
+nadolol
+naltrexone
+naproxen
+nateglinide
+nebivolol
+neomycin / polymyxin b / dexamethasone
+niacin
+nifedipine
+nitrofurantoin
+nitroglycerin
+norethindrone
+nortriptyline
+nystatin
+olanzapine
+olmesartan
+olmesartan / hydrochlorothiazide
+omega-3-acid ethyl esters
+omeprazole
+ondansetron
+oseltamivir
+oxcarbazepine
+oxybutynin
+oxycodone
+pantoprazole
+paroxetine
+penicillin v
+pentoxifylline
+perindopril
+permethrin
+phenazopyridine
+phenobarbital
+phentermine
+phenytoin
+pioglitazone
+pioglitazone / metformin
+potassium chloride
+pramipexole
+prasugrel
+pravastatin
+prazosin
+prednisolone
+prednisone
+pregabalin
+primidone
+prochlorperazine
+progesterone
+promethazine
+propafenone
+propranolol
+propylthiouracil
+pseudoephedrine
+pyridostigmine
+quetiapine
+quinapril
+rabeprazole
+raloxifene
+ramipril
+ranolazine
+rifampin
+risedronate
+risperidone
+rivaroxaban
+rizatriptan
+ropinirole
+rosuvastatin
+sacubitril / valsartan
+semaglutide
+sertraline
+sildenafil
+silver sulfadiazine
+simvastatin
+sitagliptin
+sitagliptin / metformin
+sodium bicarbonate
+solifenacin
+sotalol
+spironolactone
+spironolactone / hydrochlorothiazide
+sucralfate
+sulfamethoxazole / trimethoprim
+sulfasalazine
+sumatriptan
+tacrolimus
+tadalafil
+tamoxifen
+tamsulosin
+telmisartan
+temazepam
+terazosin
+terbinafine
+teriparatide
+testosterone
+thyroid
+ticagrelor
+timolol
+tiotropium
+tizanidine
+tolterodine
+topiramate
+torsemide
+tramadol
+tramadol / acetaminophen
+trazodone
+triamcinolone
+triamterene / hydrochlorothiazide
+trimethoprim
+ursodiol
+valacyclovir
+valganciclovir
+valproic acid
+valsartan
+valsartan / hydrochlorothiazide
+vancomycin
+varenicline
+venlafaxine
+verapamil
+vilazodone
+vitamin d
+vortioxetine
+warfarin
+zolpidem
+zonisamide
+abacavir / lamivudine
+bictegravir / emtricitabine / tenofovir alafenamide
+emtricitabine / tenofovir disoproxil fumarate
+dolutegravir
+acarbose
+alogliptin
+apremilast
+armodafinil
+atenolol / chlorthalidone
+azelastine / fluticasone
+beclomethasone
+betamethasone
+bimatoprost
+brexpiprazole
+bromocriptine
+cabergoline
+calcium acetate
+carbidopa / levodopa / entacapone
+cariprazine
+cefpodoxime
+chlordiazepoxide
+chlorpromazine
+cimetidine
+clonidine / chlorthalidone
+dapsone
+darifenacin
+deferasirox
+denosumab
+dexlansoprazole
+diclofenac / misoprostol
+diflunisal
+dipyridamole
+disulfiram
+edoxaban
+eletriptan
+eplerenone
+ergocalciferol
+erythromycin / benzoyl peroxide
+ethambutol
+ethosuximide
+famciclovir
+felodipine
+fesoterodine
+fidaxomicin
+fluphenazine
+fluorouracil
+formoterol
+fosfomycin
+glucagon
+granisetron
+hydrocodone / ibuprofen
+imipramine
+isoniazid
+isotretinoin
+ivabradine
+ketotifen
+lanthanum carbonate
+levalbuterol
+levocarnitine
+loxapine
+mesna
+metaxalone
+methyldopa
+methylergonovine
+milnacipran
+misoprostol
+naloxone
+naratriptan
+olopatadine
+orlistat
+oxaprozin
+oxymetazoline
+paliperidone
+perphenazine
+pimavanserin
+piroxicam
+pitavastatin
+polyethylene glycol 3350
+posaconazole
+probenecid
+procainamide
+quinine
+repaglinide
+rifaximin
+roflumilast
+rotigotine
+salmeterol
+saxagliptin
+selegiline
+sevelamer
+sodium fluoride
+sulindac
+tapentadol
+terbutaline
+thiamine
+tinidazole
+tobramycin
+tobramycin / dexamethasone
+tofacitinib
+travoprost
+triazolam
+trihexyphenidyl
+trospium
+valbenazine
+vardenafil
+ziprasidone
+zolmitriptan
