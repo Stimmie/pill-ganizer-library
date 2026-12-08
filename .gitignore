@@ -1,3 +1,4 @@
 out/
 work/
 node_modules/
+library-signing-key*.txt

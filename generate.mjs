@@ -4,19 +4,23 @@
 //   node tools/library/generate.mjs --out out                 # real run (needs api.fda.gov + download.open.fda.gov)
 //   node tools/library/generate.mjs --out out --ndc ndc.json --label labels.json --no-rxnorm --min-ndc 0 --min-labels 0
 //
-// Output in --out: ndc-001.json.gz …, labels-001.json.gz …, manifest.json. See README.md for the format.
+//   node tools/library/generate.mjs --out out --sign-only --sign-key-env LIBRARY_SIGNING_KEY   # sign out/manifest.json
+// Output in --out: ndc-001.json.gz …, labels-001.json.gz …, manifest.json (+ manifest.json.sig with
+// --sign-key-env). See README.md for the format.
 // Memory stays small: zips are downloaded to --work-dir and read as streams, one record at a time.
 import { Buffer } from 'node:buffer';
 import { createHash } from 'node:crypto';
-import { createReadStream, createWriteStream, existsSync } from 'node:fs';
+import { createReadStream, createWriteStream } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { gzipSync } from 'node:zlib';
 
+import { loadSections } from './sections.mjs';
+import { signManifestFile } from './sign.mjs';
 import { jsonArrayObjects, openZipJsonEntry } from './stream.mjs';
 import { buildManifest, LabelPicker, LIBRARY_SCHEMA, NDC_COLUMNS, parseTopDrugs, trimNdcProduct } from './transform.mjs';
 
@@ -24,13 +28,6 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const DOWNLOAD_INDEX = 'https://api.fda.gov/download.json';
 const RXNAV = 'https://rxnav.nlm.nih.gov/REST';
 const DEFAULT_REPO = 'Stimmie/pill-ganizer-library';
-
-/** The app's section mapping: a copy beside this script (library repo), or the app's own file (main repo). */
-async function loadSections() {
-  const candidates = [join(HERE, 'label-sections.ts'), join(HERE, '../../src/features/drugs/label-sections.ts')];
-  for (const p of candidates) if (existsSync(p)) return import(pathToFileURL(p).href);
-  throw new Error('label-sections.ts not found (copy src/features/drugs/label-sections.ts next to this script)');
-}
 
 function log(...a) {
   console.log(`[library] ${a.join(' ')}`);
@@ -150,8 +147,19 @@ async function main() {
       'min-ndc': { type: 'string', default: '20000' },
       'min-labels': { type: 'string', default: '250' },
       today: { type: 'string' },
+      // Name of the environment variable holding the base64 Ed25519 signing key (see sign.mjs). With it,
+      // manifest.json.sig is written next to manifest.json.
+      'sign-key-env': { type: 'string' },
+      // Only sign an existing <out>/manifest.json (no downloads); used by the workflow's signing step.
+      'sign-only': { type: 'boolean', default: false },
     },
   });
+  if (o['sign-only']) {
+    if (!o['sign-key-env']) throw new Error('--sign-only needs --sign-key-env <NAME>');
+    const pub = await signManifestFile(join(o.out, 'manifest.json'), o['sign-key-env']);
+    log(`signed ${join(o.out, 'manifest.json')} (public key ${pub})`);
+    return;
+  }
   const now = new Date();
   const version = o.version ?? now.toISOString().slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}(\.\d+)?$/.test(version)) throw new Error('--version must look like 2026-12-07 or 2026-12-07.2');
@@ -224,6 +232,7 @@ async function main() {
   log(`total ${mb.toFixed(2)} MB in ${files.length} files (ndc ${(ndc.files.reduce((n, f) => n + f.bytes, 0) / 1e6).toFixed(2)} MB, labels ${(labels.files.reduce((n, f) => n + f.bytes, 0) / 1e6).toFixed(2)} MB)`);
   if (mb > Number(o['max-total-mb'])) throw new Error(`library is ${mb.toFixed(1)} MB, over --max-total-mb ${o['max-total-mb']}`);
   await writeFile(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  if (o['sign-key-env']) log(`signed manifest.json (public key ${await signManifestFile(join(outDir, 'manifest.json'), o['sign-key-env'])})`);
   await rm(workDir, { recursive: true, force: true });
   log(`wrote ${join(outDir, 'manifest.json')} (version ${version})`);
 }
