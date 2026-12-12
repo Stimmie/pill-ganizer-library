@@ -2,19 +2,21 @@
 import { Buffer } from 'node:buffer';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash, generateKeyPairSync } from 'node:crypto';
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { deflateRawSync, gunzipSync } from 'node:zlib';
 
+import { loadSections } from './sections.mjs';
+import { privateKeyBase64, privateKeyFromBase64, publicKeyBase64, publicKeyFromBase64, verifyBytes } from './sign.mjs';
 import { jsonArrayObjects, openZipJsonEntry } from './stream.mjs';
 import { comparePublished, ingredientsMatch, LabelPicker, normalizeGeneric, NDC_COLUMNS, parseTopDrugs, trimNdcProduct } from './transform.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const sections = await import(existsSync(new URL('./label-sections.ts', import.meta.url)) ? './label-sections.ts' : '../../src/features/drugs/label-sections.ts');
+const sections = await loadSections();
 
 // ---------- names ----------
 assert.equal(normalizeGeneric('METFORMIN HYDROCHLORIDE'), 'metformin');
@@ -229,6 +231,38 @@ try {
   const ndcFile = JSON.parse(gunzipSync(readFileSync(join(out, 'ndc-001.json.gz'))).toString('utf8'));
   assert.deepEqual(ndcFile.columns, NDC_COLUMNS);
   assert.ok(/Library|openFDA/.test(manifest.source) && manifest.disclaimer.includes('Not medical advice'));
+
+  // Signing: the generator signs the exact manifest bytes; the signature checks out only with the right key.
+  assert.ok(!existsSync(join(out, 'manifest.json.sig')), 'no signature without --sign-key-env');
+  const { privateKey: testKey } = generateKeyPairSync('ed25519');
+  const seed = privateKeyBase64(testKey);
+  const pub = publicKeyFromBase64(publicKeyBase64(testKey));
+  const signRun = (env) => spawnSync(process.execPath, [join(HERE, 'generate.mjs'), '--out', out, '--sign-only', '--sign-key-env', 'TEST_LIBRARY_KEY'], { encoding: 'utf8', env: { ...process.env, ...env } });
+  const unsigned = signRun({ TEST_LIBRARY_KEY: '' });
+  assert.notEqual(unsigned.status, 0, 'no key: signing fails (nothing unsigned gets published)');
+  assert.ok(!existsSync(join(out, 'manifest.json.sig')));
+  const signed = signRun({ TEST_LIBRARY_KEY: seed });
+  assert.equal(signed.status, 0, signed.stderr + signed.stdout);
+  assert.ok(!(signed.stdout + signed.stderr).includes(seed), 'the private key is never printed');
+  const manifestBytes = readFileSync(join(out, 'manifest.json'));
+  const sig = readFileSync(join(out, 'manifest.json.sig'), 'utf8');
+  assert.equal(Buffer.from(sig.trim(), 'base64').length, 64);
+  assert.ok(verifyBytes(manifestBytes, sig, pub), 'signature checks out');
+  assert.ok(!verifyBytes(Buffer.concat([manifestBytes, Buffer.from(' ')]), sig, pub), 'any change to the manifest breaks it');
+  const { publicKey: otherPub } = generateKeyPairSync('ed25519');
+  assert.ok(!verifyBytes(manifestBytes, sig, otherPub), 'another key does not verify it');
+  assert.throws(() => privateKeyFromBase64('c2hvcnQ='), /32 bytes/, 'a malformed key is refused');
+  rmSync(join(out, 'manifest.json.sig'));
+
+  // keygen.mjs writes the private key to a file and prints only the public key.
+  const keyFile = join(dir, 'key.txt');
+  const kg = spawnSync(process.execPath, [join(HERE, 'keygen.mjs'), '--out', keyFile], { encoding: 'utf8' });
+  assert.equal(kg.status, 0, kg.stderr);
+  const writtenSeed = readFileSync(keyFile, 'utf8').trim();
+  assert.ok(!kg.stdout.includes(writtenSeed) && !kg.stderr.includes(writtenSeed), 'keygen never prints the private key');
+  assert.ok(kg.stdout.includes(publicKeyBase64(privateKeyFromBase64(writtenSeed))), 'keygen prints the matching public key');
+  if (process.platform !== 'win32') assert.equal(statSync(keyFile).mode & 0o077, 0, 'key file is private to the user');
+  assert.notEqual(spawnSync(process.execPath, [join(HERE, 'keygen.mjs'), '--out', keyFile], { encoding: 'utf8' }).status, 0, 'keygen never overwrites a key');
 
   const gate = (args) => spawnSync(process.execPath, [join(HERE, 'check-publish.mjs'), '--dir', out, ...args], { encoding: 'utf8' });
   assert.equal(gate([]).status, 0, 'first release passes');

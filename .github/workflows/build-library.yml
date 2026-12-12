@@ -1,12 +1,19 @@
 # Weekly build of the Pill-ganizer offline medication library.
 # Lives in the PUBLIC repo Stimmie/pill-ganizer-library as .github/workflows/build-library.yml (see README.md).
-# Uses only the built-in GITHUB_TOKEN. Publishes:
+# Publishes:
 #   - a GitHub Release tagged with the version (YYYY-MM-DD, or YYYY-MM-DD.N for a re-run the same day)
-#     holding ndc-*.json.gz, labels-*.json.gz and manifest.json
-#   - manifest.json committed to main, so the app's stable URL
+#     holding ndc-*.json.gz, labels-*.json.gz, manifest.json and manifest.json.sig
+#   - manifest.json and manifest.json.sig committed to main, so the app's stable URL
 #     https://raw.githubusercontent.com/Stimmie/pill-ganizer-library/main/manifest.json points at it.
 # The release is created first and the manifest committed last, so the stable manifest never names files
 # that do not exist yet.
+#
+# Security:
+#   - Two jobs. "build" downloads and transforms the FDA data with a read-only token. "publish" gets the
+#     write token and only signs, creates the release and commits the manifest.
+#   - The signing key (secret LIBRARY_SIGNING_KEY, a base64 Ed25519 key from keygen.mjs) is given to the
+#     signing step only. Without it the run fails, so nothing unsigned is ever published.
+#   - Actions are pinned to commit SHAs (the tag they had is in the comment); checkout keeps no credentials.
 name: Build medication library
 
 on:
@@ -20,7 +27,7 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: build-library
@@ -30,17 +37,23 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
 
       - name: Pick the version
         id: version
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           base=$(date -u +%Y-%m-%d)
           version=$base
@@ -53,29 +66,69 @@ jobs:
           echo "Building $version"
 
       - name: Generate
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          REPO: ${{ github.repository }}
+          SKIP_RXNORM: ${{ inputs.skip_rxnorm && '--no-rxnorm' || '' }}
         run: |
-          node generate.mjs --out out \
-            --version "${{ steps.version.outputs.version }}" \
-            --repo "${{ github.repository }}" \
-            ${{ inputs.skip_rxnorm && '--no-rxnorm' || '' }}
+          node generate.mjs --out out --version "$VERSION" --repo "$REPO" $SKIP_RXNORM
 
       - name: Check against the published library
         run: node check-publish.mjs --dir out --previous manifest.json
 
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: library
+          path: |
+            out/*.json.gz
+            out/manifest.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: library
+          path: out
+
+      - name: Sign the manifest
+        env:
+          LIBRARY_SIGNING_KEY: ${{ secrets.LIBRARY_SIGNING_KEY }}
+        run: node generate.mjs --out out --sign-only --sign-key-env LIBRARY_SIGNING_KEY
+
       - name: Publish the release
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
-          v="${{ steps.version.outputs.version }}"
-          gh release create "$v" out/*.json.gz out/manifest.json \
-            --title "Medication library $v" \
+          gh release create "$VERSION" out/*.json.gz out/manifest.json out/manifest.json.sig \
+            --title "Medication library $VERSION" \
             --notes "Public FDA data (openFDA NDC Directory and drug labels) and RxNorm ids, trimmed for the Pill-ganizer app. Not medical advice. Counts: $(node -p "JSON.stringify(require('./out/manifest.json').counts)")"
 
       - name: Point main at it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
           cp out/manifest.json manifest.json
+          cp out/manifest.json.sig manifest.json.sig
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add manifest.json
-          git commit -m "Library ${{ steps.version.outputs.version }}"
-          git push
+          gh auth setup-git
+          git add manifest.json manifest.json.sig
+          git commit -m "Library $VERSION"
+          git push origin HEAD:main
