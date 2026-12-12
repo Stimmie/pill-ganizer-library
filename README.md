@@ -23,3 +23,16 @@ node check-publish.mjs --dir out --previous manifest.json
 
 `label-sections.ts` is a copy of the app's `src/features/drugs/label-sections.ts`; keep the two in step.
 The app repo's `tools/library/README.md` has the full description of the file formats.
+
+## Signing (one-time setup)
+
+The app only installs a library whose `manifest.json` is signed with your own key. The workflow signs it in its
+`publish` job and fails (publishing nothing) until the key is set up:
+
+1. On your own computer: `node keygen.mjs --out ~/library-signing-key.txt`. It writes the private key to that
+   file and prints the **public** key.
+2. Here on GitHub: Settings › Secrets and variables › Actions › New repository secret, name
+   `LIBRARY_SIGNING_KEY`, value = the contents of the key file.
+3. Put the printed public key in the app (`src/features/drugs/library/signature.ts`, `LIBRARY_PUBLIC_KEY`).
+4. Run the workflow once by hand (Actions › Build medication library › Run workflow).
+5. Keep the key file in a password manager, then delete it. Never commit it (`.gitignore` covers it).
