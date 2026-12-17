@@ -33,18 +33,26 @@ function log(...a) {
   console.log(`[library] ${a.join(' ')}`);
 }
 
-async function fetchWithRetry(url, init = {}, tries = 4) {
+async function fetchWithRetry(url, init = {}, tries = 6) {
   let last;
   for (let i = 0; i < tries; i++) {
+    let wait = 1000 * 2 ** i;
     try {
       const res = await fetch(url, { ...init, headers: { 'User-Agent': 'pill-ganizer-library-generator', ...(init.headers ?? {}) } });
       if (res.ok) return res;
       last = new Error(`HTTP ${res.status} for ${url}`);
-      if (res.status < 500 && res.status !== 429) throw last;
+      // Other 4xx answers will not change on a retry.
+      if (res.status < 500 && res.status !== 429) break;
+      if (res.status === 429) {
+        // Rate limited (openFDA's bulk download server does this): honour Retry-After, else back off for longer.
+        const after = Number(res.headers.get('retry-after'));
+        wait = Number.isFinite(after) && after > 0 ? after * 1000 : 15_000 * 2 ** i;
+      }
+      await res.body?.cancel().catch(() => {});
     } catch (e) {
       last = e;
     }
-    await new Promise((r) => setTimeout(r, 1000 * 2 ** i));
+    if (i < tries - 1) await new Promise((r) => setTimeout(r, Math.min(wait, 300_000)));
   }
   throw last;
 }
