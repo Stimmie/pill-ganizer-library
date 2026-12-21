@@ -5,31 +5,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Support · Pill-ganizer</title>
+<title>Pill-ganizer · Medication reminders that stay on your phone · Stimmie Dev</title>
+<meta name="description" content="Pill-ganizer organises your medications, reminds you on time and looks up drug information. No account, no ads, and your data stays on your phone.">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1F5E66">
 <style>
-  body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; color: #1a1d24; background: #fff; }
-  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .95rem; margin-bottom: 2rem; }
-  a { color: #1f5e66; }
-  h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 .25rem; }
-  h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
-  .meta { color: #5b6170; margin: 0 0 1.5rem; }
-  .draft { background: #fff4d6; border-left: 4px solid #c98a00; padding: .75rem 1rem; }
-  @media (prefers-color-scheme: dark) { body { color: #e7e9ee; background: #12141a; } a { color: #86c5c3; } .meta { color: #a2a8b6; } .draft { background: #3a2f12; } }
+  :root { --ink: #1a1d24; --muted: #5b6170; --bg: #fff; --soft: #eef5f5; --brand: #1f5e66; --line: #dfe3e8; }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; color: var(--ink); background: var(--bg); }
+  .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; padding-top: 1rem; padding-bottom: 1rem; }
+  .studio { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .95rem; }
+  a { color: var(--brand); }
+  .hero { padding: 3rem 0 2rem; }
+  .hero img.icon { width: 88px; height: 88px; border-radius: 22px; }
+  h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin: .75rem 0 .5rem; letter-spacing: -.02em; }
+  .lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 1.25rem; max-width: 34rem; }
+  .status { display: inline-block; background: var(--soft); color: var(--brand); font-weight: 600; padding: .5rem .9rem; border-radius: 999px; font-size: .95rem; }
+  h2 { font-size: 1.35rem; margin: 2.75rem 0 .75rem; }
+  .features { display: grid; grid-template-columns: 1fr; gap: 1rem; padding: 0; list-style: none; margin: 0; }
+  .features li { background: var(--soft); border-radius: 16px; padding: 1.1rem 1.2rem; }
+  .features strong { display: block; margin-bottom: .2rem; }
+  .shots { display: grid; grid-template-columns: repeat(4, minmax(9rem, 1fr)); gap: 1rem; overflow-x: auto; padding-bottom: .5rem; }
+  .shots img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); display: block; }
+  .note { background: #fff4d6; border-left: 4px solid #c98a00; padding: .75rem 1rem; font-size: .95rem; }
+  footer { border-top: 1px solid var(--line); margin-top: 3.5rem; padding: 1.5rem 0 3rem; color: var(--muted); font-size: .9rem; }
+  @media (min-width: 40rem) { .features { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 40rem) { .shots { grid-template-columns: repeat(4, 11rem); } }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e7e9ee; --muted: #a2a8b6; --bg: #12141a; --soft: #1b2a2c; --brand: #86c5c3; --line: #2a2e38; }
+    .note { background: #3a2f12; }
+  }
 </style>
 </head>
 <body>
-<nav><a href="index.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="health-data.html">Consumer Health Data Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
-<p class="draft"><strong>Draft — to be reviewed by a lawyer before launch.</strong> This text is a working draft and may change before the app launches.</p>
-<h1>Pill-ganizer</h1>
-<p class="meta">Organise your medications, get reminders, and look up drug information. Your data stays on your phone.</p>
-<h2>Help and questions</h2>
-<p>Email <a href="mailto:stimmie.dev@gmail.com">stimmie.dev@gmail.com</a>. We do not hold a copy of your data, so we cannot see or restore it for you: use Settings › Backup &amp; restore in the app to keep your own backup.</p>
-<h2>Not medical advice</h2>
-<p>Pill-ganizer helps you keep track of your own medications and reminds you at the times you choose. It is not a medical device. It does not diagnose, treat or prevent any condition, and it never recommends doses or changes to your treatment. Drug information comes from FDA drug labels and the U.S. National Library of Medicine and may be incomplete or out of date. Always ask your pharmacist or doctor.</p>
-<h2>Policies</h2>
-<ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="health-data.html">Consumer Health Data Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul>
+<header>
+  <div class="wrap">
+    <a class="studio" href="index.html">Stimmie Dev</a>
+    <nav><a href="#pill-ganizer">Pill-ganizer</a><a href="#support">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="pill-ganizer">
+    <img class="icon" src="img/icon-192.png" width="88" height="88" alt="Pill-ganizer app icon">
+    <h1>Pill-ganizer</h1>
+    <p class="lead">Organise your medications, get reminded on time, and look up drug information. No account, no ads, and your data stays on your phone.</p>
+    <span class="status">Coming soon to Google Play and the App Store</span>
+  </section>
+
+  <ul class="features">
+    <li><strong>Reminders you can rely on</strong>Set times for each medicine, snooze when you need to, and get a follow-up if you miss one.</li>
+    <li><strong>Scan to add</strong>Scan the barcode on the box or take a photo of the label. You check every detail before it's saved.</li>
+    <li><strong>Drug information</strong>Read FDA label information and get a heads-up about possible interactions between your medicines.</li>
+    <li><strong>Private by design</strong>Everything is stored on your phone. There is no account to create and no ads.</li>
+  </ul>
+
+  <h2>A look inside</h2>
+  <div class="shots">
+    <img src="img/screen-1.jpg" width="540" height="960" alt="Today screen with the day's doses">
+    <img src="img/screen-2.jpg" width="540" height="960" alt="Medicines list">
+    <img src="img/screen-3.jpg" width="540" height="960" alt="Scanning a medicine">
+    <img src="img/screen-4.jpg" width="540" height="960" alt="Drug information page">
+  </div>
+
+  <section id="support">
+    <h2>Help and questions</h2>
+    <p>Email <a href="mailto:stimmie.dev@gmail.com">stimmie.dev@gmail.com</a>. We do not hold a copy of your data, so we cannot see or restore it for you: use Settings › Backup &amp; restore in the app to keep your own backup.</p>
+
+    <h2>Not medical advice</h2>
+    <p>Pill-ganizer helps you keep track of your own medications and reminds you at the times you choose. It is not a medical device. It does not diagnose, treat or prevent any condition, and it never recommends doses or changes to your treatment. Drug information comes from FDA drug labels and the U.S. National Library of Medicine and may be incomplete or out of date. Always ask your pharmacist or doctor.</p>
+
+    <h2>Policies</h2>
+    <p class="note"><strong>Draft — to be reviewed by a lawyer before launch.</strong> These texts are working drafts and may change before the app launches.</p>
+    <ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="health-data.html">Consumer Health Data Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Pill-ganizer is made by Stimmie Dev · <a href="mailto:stimmie.dev@gmail.com">stimmie.dev@gmail.com</a></div>
+</footer>
 </body>
 </html>
