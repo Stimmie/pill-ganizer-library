@@ -1,202 +1,202 @@
 {
   "schema": 1,
-  "version": "2026-12-17",
-  "created_at": "2026-12-17T21:58:39.098Z",
+  "version": "2026-12-21",
+  "created_at": "2026-12-21T15:28:48.011Z",
   "min_app_schema": 1,
   "source": "openFDA (U.S. Food and Drug Administration) public data; RxNorm (U.S. National Library of Medicine)",
   "source_dates": {
-    "ndc": "2026-12-16",
-    "label": "2026-12-16"
+    "ndc": "2026-12-18",
+    "label": "2026-12-18"
   },
   "disclaimer": "Public FDA drug label and NDC Directory data, trimmed for offline use. Not medical advice; it may be incomplete or out of date. Check with a pharmacist or doctor.",
   "counts": {
-    "ndc_products": 113358,
-    "ndc_packages": 213122,
+    "ndc_products": 113428,
+    "ndc_packages": 213168,
     "labels": 463
   },
-  "total_bytes": 10168963,
+  "total_bytes": 10189728,
   "files": [
     {
       "name": "ndc-001.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-001.json.gz",
-      "bytes": 555477,
-      "sha256": "d4302af8c3a0af88fddc6d8a587dfb2fb6972238ed175230b12433734b245cb2",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-001.json.gz",
+      "bytes": 558093,
+      "sha256": "afbb5e8caa372cb315edd2fe3619f629d036c530666d59594bf187ab52c49fe7",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-002.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-002.json.gz",
-      "bytes": 559956,
-      "sha256": "c6e72709aa864efd07ce95bb8f824ef07c6b8edb40d639c8529eaf53c5e6bb84",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-002.json.gz",
+      "bytes": 551588,
+      "sha256": "be5f7bdcc7c854ca23514833a17c079e2cf2d2063d50dc8ac3bdf2b152880c47",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-003.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-003.json.gz",
-      "bytes": 561924,
-      "sha256": "57188cd7de50ffb888bfb48aa93ad66476d39f9b766330327ff7fb12b8190478",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-003.json.gz",
+      "bytes": 560406,
+      "sha256": "8d01d7d94d89af5cf6cc57ea68ac59ebd72567dc7618f151434b77dcc1e4d038",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-004.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-004.json.gz",
-      "bytes": 565031,
-      "sha256": "bb90c0748691a5e28b32c4a95f96b2d82805ae0c11e54f46af501ccbe42ff949",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-004.json.gz",
+      "bytes": 565567,
+      "sha256": "128b3cb9b231f3b115197c70f71de638627d51ae826020964ecc5ceb13066651",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-005.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-005.json.gz",
-      "bytes": 556086,
-      "sha256": "82431c9d82e23521a7c3117f667a25c4831b0fdaa6c84999fc4b4271dce6b8ae",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-005.json.gz",
+      "bytes": 555689,
+      "sha256": "f2a5d62bb329d6703f5de376877da244cbaed164919fc3d38f716d5f2a2a605e",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-006.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-006.json.gz",
-      "bytes": 560235,
-      "sha256": "a85972793e03e49f4428d75c0395bd363bf9a4aad462c97ec2503732f0822943",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-006.json.gz",
+      "bytes": 564543,
+      "sha256": "d2ab550da9551c8fdcba9012458f6ae530d3ec408da7f93b2322beb5b9b12d02",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-007.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-007.json.gz",
-      "bytes": 553806,
-      "sha256": "8fede29cb8844da5f3058f0c05cc545208f536857b883858256c02a7ceed7195",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-007.json.gz",
+      "bytes": 560306,
+      "sha256": "eabf91be6128171a8d4f76442e6288cec93db9160e9c67f44c29f273a8a8b7ed",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-008.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-008.json.gz",
-      "bytes": 565939,
-      "sha256": "74479ecb11a1debbdc6b3ec0cfe6e9c69fe5ff9909ff3331f51868a1774126fc",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-008.json.gz",
+      "bytes": 565703,
+      "sha256": "2d53c6003c23d203f8a04a3c2689c802119840e3834c617dc010e34c3b27389a",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-009.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-009.json.gz",
-      "bytes": 552606,
-      "sha256": "70a1ca7b2b5acc424c8d9539f6a70b5812b29bb4346ea7745b90e9e8b78c64cd",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-009.json.gz",
+      "bytes": 552849,
+      "sha256": "5c7400fd8ab6c13c27da13fa4e78e2ca5866e209d0d7314708aca1c6bfd9894e",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-010.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-010.json.gz",
-      "bytes": 560960,
-      "sha256": "af404abdd044bd5204643d5dbbf7eba2f274504ad8c9c641d9fdaad24ebb0cd5",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-010.json.gz",
+      "bytes": 563353,
+      "sha256": "35015270a2c1df9fb97b3d719701c4fa6a689e5e50640d4020606380f5787848",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-011.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-011.json.gz",
-      "bytes": 566005,
-      "sha256": "8c3eb6fa86a574a282594337ad5776205f2b0b6672010a05a101cb1cfd074e40",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-011.json.gz",
+      "bytes": 568156,
+      "sha256": "250d16442cd43189ad6fb83fc8905cdb640ac6eb6ff60ba2efd3ae9939948d88",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-012.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-012.json.gz",
-      "bytes": 556584,
-      "sha256": "635871e70ed2079a5a10ad5a56c49e1f94139eb1902fc0e214f7c28aa6f9aabb",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-012.json.gz",
+      "bytes": 561487,
+      "sha256": "64197d2ca6c922d9df15e48e65b0dbd36e4ac3ec18b884179b53a590d12dbd8b",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-013.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-013.json.gz",
-      "bytes": 563225,
-      "sha256": "ac68fd1b97aa96f15c06d2a73600f52fa11494e9aadb08280a62360fc8077447",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-013.json.gz",
+      "bytes": 563916,
+      "sha256": "77c8390bbd8b8e263398a0df8050382596aa0eed312f5a62a9e3dc8e31c2ffeb",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-014.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-014.json.gz",
-      "bytes": 557840,
-      "sha256": "64bea24a840d50e578f2684c5d048fee2f5d6e77321170d2cd68d5a75d009f81",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-014.json.gz",
+      "bytes": 552860,
+      "sha256": "085c6bc8784b4fd4fa9015f861e180fc97e7dd8482d63cfb21c548291cf9a034",
       "kind": "ndc",
       "rows": 8000
     },
     {
       "name": "ndc-015.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/ndc-015.json.gz",
-      "bytes": 92685,
-      "sha256": "bfc0254e232fcad83fa6eb3d3e15affb2df0059282fe6fb9774d4c798a805b59",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/ndc-015.json.gz",
+      "bytes": 101749,
+      "sha256": "2173310172527ec32d4d3b067768a4f135f5618aa3016d398c42b79b9cafa852",
       "kind": "ndc",
-      "rows": 1358
+      "rows": 1428
     },
     {
       "name": "labels-001.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/labels-001.json.gz",
-      "bytes": 292228,
-      "sha256": "0b4aa8480dce6b018c0f518802d198d0fef73741cc2ddb9d10ff53bdee011885",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/labels-001.json.gz",
+      "bytes": 295101,
+      "sha256": "c0120eb713111fa2c5fe8a50ba102323ff4c1dacd7b1ef6b5e0255ed15e1f7ae",
       "kind": "labels",
       "rows": 60
     },
     {
       "name": "labels-002.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/labels-002.json.gz",
-      "bytes": 286637,
-      "sha256": "cf12e52d05134db8d874b8c7ace6eda45feb894d6d16d848c564a5e970880cc8",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/labels-002.json.gz",
+      "bytes": 285949,
+      "sha256": "2e9b64fda764673cf804ad564b9773ca02e82272e22d2075382926a46b7b8235",
       "kind": "labels",
       "rows": 60
     },
     {
       "name": "labels-003.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/labels-003.json.gz",
-      "bytes": 290457,
-      "sha256": "4d6b144146c397e70adbf9a3aec47a230738b528bff47499f40f8ef96bfbc179",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/labels-003.json.gz",
+      "bytes": 290987,
+      "sha256": "79e5e9a9a4d605e36614c1edb6682164e879f8709ec975d3082494e2adc859f4",
       "kind": "labels",
       "rows": 60
     },
     {
       "name": "labels-004.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/labels-004.json.gz",
-      "bytes": 272866,
-      "sha256": "afc6a30a7e86b35c517b1df73e61bc71a41068481bd67b5de74308d8666ccf33",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/labels-004.json.gz",
+      "bytes": 273431,
+      "sha256": "cd63ba4612be27a370c37c37e1cb18545c9873a41c2d1a8a76684af03c8f584e",
       "kind": "labels",
       "rows": 60
     },
     {
       "name": "labels-005.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/labels-005.json.gz",
-      "bytes": 281918,
-      "sha256": "07baebae9f3bc7815c8ad5970d11e4923f267fd39f5b77e82c141a569382ff29",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/labels-005.json.gz",
+      "bytes": 282833,
+      "sha256": "c8d33b8a55070926fc3f7f4abf8993b62488e8a49a8e473409f4fee6cef91798",
       "kind": "labels",
       "rows": 60
     },
     {
       "name": "labels-006.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/labels-006.json.gz",
-      "bytes": 290340,
-      "sha256": "14193439b30ce503855b0a165333b7277cd677feecb2cb4d9c16fd3dad26d009",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/labels-006.json.gz",
+      "bytes": 290198,
+      "sha256": "0db7ddd7c6a450298ff86d7c1fa1e2bc63389e99c07bb820afc8e32778a606c3",
       "kind": "labels",
       "rows": 60
     },
     {
       "name": "labels-007.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/labels-007.json.gz",
-      "bytes": 308051,
-      "sha256": "03d87c28b23e9790a29dcf21961f1ffee5992a921471d148a8160fe1f706ff89",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/labels-007.json.gz",
+      "bytes": 307580,
+      "sha256": "ade9036e0d7ead7829c1af861b56d5042f95aa4504755f334d862b65b54ac7b0",
       "kind": "labels",
       "rows": 60
     },
     {
       "name": "labels-008.json.gz",
-      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-17/labels-008.json.gz",
-      "bytes": 218107,
-      "sha256": "fe25315461492bc543ab4002feb696750e87112f7e458aa56717d47a17e7561e",
+      "url": "https://github.com/Stimmie/pill-ganizer-library/releases/download/2026-12-21/labels-008.json.gz",
+      "bytes": 217384,
+      "sha256": "a3a1cf4f379d731cdf3682254f3d65b1d5f1f90742129fb6782f66004fce9060",
       "kind": "labels",
       "rows": 43
     }
